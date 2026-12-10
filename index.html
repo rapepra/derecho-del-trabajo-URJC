@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Derecho del Trabajo y Seguridad Social (URJC) — 200 Preguntas</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --info-bg: #eff6ff;
+      --info-border: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    select {
+      max-width: 320px;
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+
+    button.danger {
+      color: var(--err-text);
+      border-color: #fca5a5;
+    }
+
+    button.danger:hover {
+      background: var(--err-bg);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .mini-stats {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stats strong {
+      color: var(--text);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .question-card.correct {
+      border-left: 5px solid var(--ok-border);
+    }
+
+    .question-card.incorrect {
+      border-left: 5px solid var(--err-border);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .q-badge {
+      background: #eef2ff;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-weight: 600;
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .option-label:hover {
+      background: #f9fafb;
+    }
+
+    .option-label input {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .option-label.opt-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option-label.opt-incorrect {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .q-status.ok { color: var(--ok-text); }
+    .q-status.err { color: var(--err-text); }
+
+    .justification {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--info-border);
+      background: var(--info-bg);
+      font-size: 0.92rem;
+    }
+
+    .justification.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .justification.err {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .justification strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stats-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 28px;
+    }
+
+    .stats-section h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      background: #f9fafb;
+    }
+
+    .stat-box .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stat-box .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+
+    td.num, th.num {
+      text-align: center;
+    }
+
+    .bar-wrap {
+      width: 100%;
+      min-width: 70px;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--ok-border);
+    }
+
+    .empty-msg {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        position: static;
+      }
+      table {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Test Derecho del Trabajo y Seguridad Social (Temas 1–17)</h1>
+      <p>200 preguntas tipo test basadas en el temario de la carpeta (mínimo 11 por tema). Responde y valida cada pregunta por separado para ver su justificación y consulta tus estadísticas al final.</p>
+    </header>
+
+    <div class="controls">
+      <div class="controls-group">
+        <label for="tema-filter"><strong>Tema:</strong></label>
+        <select id="tema-filter"></select>
+
+        <label for="estado-filter"><strong>Ver:</strong></label>
+        <select id="estado-filter">
+          <option value="all">Todas</option>
+          <option value="pending">Sin validar</option>
+          <option value="correct">Acertadas</option>
+          <option value="incorrect">Falladas</option>
+        </select>
+      </div>
+
+      <div class="controls-group">
+        <div class="mini-stats" id="mini-stats"></div>
+        <a href="#estadisticas" style="text-decoration:none;">
+          <button type="button" class="secondary">Ir a estadísticas</button>
+        </a>
+        <button type="button" class="danger" id="reset-all">Reiniciar todo</button>
+      </div>
+    </div>
+
+    <main id="questions-container"></main>
+
+    <section class="stats-section" id="estadisticas">
+      <h2>Estadísticas finales</h2>
+      <div class="summary-grid" id="summary-grid"></div>
+
+      <h3 style="margin: 16px 0 10px; font-size: 1.05rem;">Desglose por tema</h3>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tema</th>
+              <th class="num">Total</th>
+              <th class="num">Validadas</th>
+              <th class="num">Aciertos</th>
+              <th class="num">Fallos</th>
+              <th class="num">% Acierto</th>
+              <th>Progreso</th>
+            </tr>
+          </thead>
+          <tbody id="tema-stats-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "dtss_urjc_test_v1";
+      const LETTERS = ["A", "B", "C", "D"];
+
+      // state: { [questionId]: { selected: number|null, validated: boolean } }
+      let state = loadState();
+      let currentTema = "all";
+      let currentEstado = "all";
+
+      const temaSelect = document.getElementById("tema-filter");
+      const estadoSelect = document.getElementById("estado-filter");
+      const container = document.getElementById("questions-container");
+      const miniStats = document.getElementById("mini-stats");
+      const summaryGrid = document.getElementById("summary-grid");
+      const temaStatsBody = document.getElementById("tema-stats-body");
+      const resetAllBtn = document.getElementById("reset-all");
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignorar si el almacenamiento no está disponible
+        }
+      }
+
+      function getQState(id) {
+        return state[id] || { selected: null, validated: false };
+      }
+
+      function populateTemaFilter() {
+        const allOpt = document.createElement("option");
+        allOpt.value = "all";
+        allOpt.textContent = `Todos los temas (${QUESTIONS.length} preguntas)`;
+        temaSelect.appendChild(allOpt);
+
+        TEMAS.forEach((t) => {
+          const count = QUESTIONS.filter((q) => q.tema === t.id).length;
+          const opt = document.createElement("option");
+          opt.value = String(t.id);
+          opt.textContent = `${t.titulo} (${count})`;
+          temaSelect.appendChild(opt);
+        });
+      }
+
+      function getFilteredQuestions() {
+        return QUESTIONS.filter((q) => {
+          if (currentTema !== "all" && q.tema !== Number(currentTema)) return false;
+          const qs = getQState(q.id);
+          if (currentEstado === "pending") return !qs.validated;
+          if (currentEstado === "correct") return qs.validated && qs.selected === q.correcta;
+          if (currentEstado === "incorrect") return qs.validated && qs.selected !== q.correcta;
+          return true;
+        });
+      }
+
+      function buildCard(q, temaMap) {
+        const qs = getQState(q.id);
+        const isCorrect = qs.validated && qs.selected === q.correcta;
+        const card = document.createElement("article");
+        card.className = "question-card" + (qs.validated ? (isCorrect ? " correct" : " incorrect") : "");
+        card.id = `pregunta-${q.id}`;
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `<span class="q-badge">${escapeHtml(temaMap[q.tema] || "Tema " + q.tema)}</span><span>Pregunta ${q.id} de ${QUESTIONS.length}</span>`;
+        card.appendChild(meta);
+
+        const pText = document.createElement("p");
+        pText.className = "q-text";
+        pText.textContent = `${q.id}. ${q.pregunta}`;
+        card.appendChild(pText);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        const actions = document.createElement("div");
+        actions.className = "q-actions";
+
+        const validateBtn = document.createElement("button");
+        validateBtn.type = "button";
+        validateBtn.className = "primary";
+        validateBtn.textContent = "Validar respuesta";
+        validateBtn.disabled = qs.validated || qs.selected === null;
+
+        q.opciones.forEach((opText, idx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          if (qs.validated) {
+            if (idx === q.correcta) {
+              label.classList.add("opt-correct");
+            } else if (idx === qs.selected && qs.selected !== q.correcta) {
+              label.classList.add("opt-incorrect");
+            }
+          }
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q-${q.id}`;
+          radio.value = String(idx);
+          radio.checked = qs.selected === idx;
+          radio.disabled = qs.validated;
+
+          radio.addEventListener("change", () => {
+            state[q.id] = { selected: idx, validated: false };
+            saveState();
+            validateBtn.disabled = false;
+          });
+
+          const span = document.createElement("span");
+          span.textContent = `${LETTERS[idx]}) ${opText}`;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optionsDiv.appendChild(label);
+        });
+        card.appendChild(optionsDiv);
+
+        validateBtn.addEventListener("click", () => {
+          const cur = getQState(q.id);
+          if (cur.selected === null) return;
+          state[q.id] = { selected: cur.selected, validated: true };
+          saveState();
+          card.replaceWith(buildCard(q, temaMap));
+          renderStats();
+        });
+        actions.appendChild(validateBtn);
+
+        if (qs.validated) {
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "secondary";
+          retryBtn.textContent = "Reintentar pregunta";
+          retryBtn.addEventListener("click", () => {
+            delete state[q.id];
+            saveState();
+            card.replaceWith(buildCard(q, temaMap));
+            renderStats();
+          });
+          actions.appendChild(retryBtn);
+
+          const statusSpan = document.createElement("span");
+          statusSpan.className = "q-status " + (isCorrect ? "ok" : "err");
+          statusSpan.textContent = isCorrect
+            ? "✓ Respuesta correcta"
+            : `✗ Incorrecta (correcta: ${LETTERS[q.correcta]})`;
+          actions.appendChild(statusSpan);
+        }
+
+        card.appendChild(actions);
+
+        if (qs.validated) {
+          const justBox = document.createElement("div");
+          justBox.className = "justification " + (isCorrect ? "ok" : "err");
+          justBox.innerHTML = `<strong>Justificación (${LETTERS[q.correcta]}):</strong> ${escapeHtml(q.justificacion)}`;
+          card.appendChild(justBox);
+        }
+
+        return card;
+      }
+
+      function renderQuestions() {
+        const list = getFilteredQuestions();
+        container.innerHTML = "";
+
+        if (list.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.textContent = "No hay preguntas que coincidan con el filtro seleccionado.";
+          container.appendChild(empty);
+          return;
+        }
+
+        const temaMap = Object.fromEntries(TEMAS.map((t) => [t.id, t.titulo]));
+        list.forEach((q) => {
+          container.appendChild(buildCard(q, temaMap));
+        });
+      }
+
+      function renderStats() {
+        let total = QUESTIONS.length;
+        let answered = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        QUESTIONS.forEach((q) => {
+          const qs = getQState(q.id);
+          if (qs.validated) {
+            answered++;
+            if (qs.selected === q.correcta) correct++;
+            else incorrect++;
+          }
+        });
+
+        const pending = total - answered;
+        const pctAnswered = answered > 0 ? ((correct / answered) * 100).toFixed(1) : "0.0";
+        const notaSobre10 = answered > 0 ? ((correct / answered) * 10).toFixed(2) : "0.00";
+        const notaGlobal = ((correct / total) * 10).toFixed(2);
+
+        miniStats.innerHTML = `
+          <span>Validadas: <strong>${answered}/${total}</strong></span>
+          <span>Aciertos: <strong>${correct}</strong></span>
+          <span>Fallos: <strong>${incorrect}</strong></span>
+          <span>Acierto: <strong>${pctAnswered}%</strong></span>
+        `;
+
+        summaryGrid.innerHTML = `
+          <div class="stat-box">
+            <div class="label">Preguntas totales</div>
+            <div class="value">${total}</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Respondidas / validadas</div>
+            <div class="value">${answered}</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Pendientes</div>
+            <div class="value">${pending}</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Aciertos</div>
+            <div class="value" style="color: var(--ok-text);">${correct}</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Fallos</div>
+            <div class="value" style="color: var(--err-text);">${incorrect}</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">% Acierto (sobre validadas)</div>
+            <div class="value">${pctAnswered}%</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Nota sobre 10 (validadas)</div>
+            <div class="value">${notaSobre10}</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Nota sobre 10 (total 200)</div>
+            <div class="value">${notaGlobal}</div>
+          </div>
+        `;
+
+        temaStatsBody.innerHTML = "";
+        TEMAS.forEach((t) => {
+          const tQs = QUESTIONS.filter((q) => q.tema === t.id);
+          let tVal = 0;
+          let tOk = 0;
+          let tErr = 0;
+
+          tQs.forEach((q) => {
+            const qs = getQState(q.id);
+            if (qs.validated) {
+              tVal++;
+              if (qs.selected === q.correcta) tOk++;
+              else tErr++;
+            }
+          });
+
+          const tPct = tVal > 0 ? ((tOk / tVal) * 100).toFixed(1) : "0.0";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${escapeHtml(t.titulo)}</td>
+            <td class="num">${tQs.length}</td>
+            <td class="num">${tVal}</td>
+            <td class="num" style="color: var(--ok-text); font-weight: 600;">${tOk}</td>
+            <td class="num" style="color: var(--err-text); font-weight: 600;">${tErr}</td>
+            <td class="num">${tPct}%</td>
+            <td>
+              <div class="bar-wrap" title="${tPct}% acierto">
+                <div class="bar-fill" style="width: ${tVal > 0 ? (tOk / tVal) * 100 : 0}%;"></div>
+              </div>
+            </td>
+          `;
+          temaStatsBody.appendChild(tr);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      temaSelect.addEventListener("change", (e) => {
+        currentTema = e.target.value;
+        renderQuestions();
+      });
+
+      estadoSelect.addEventListener("change", (e) => {
+        currentEstado = e.target.value;
+        renderQuestions();
+      });
+
+      resetAllBtn.addEventListener("click", () => {
+        if (Object.keys(state).length === 0) return;
+        if (confirm("¿Seguro que quieres borrar todas tus respuestas y reiniciar las estadísticas?")) {
+          state = {};
+          saveState();
+          renderQuestions();
+          renderStats();
+        }
+      });
+
+      populateTemaFilter();
+      renderQuestions();
+      renderStats();
+    })();
+  </script>
+</body>
+</html>
