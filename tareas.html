@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tareas del profesor · Test y exámenes de desarrollo</title>
+<style>
+:root{--p:#1d4ed8;--ok:#059669;--ko:#dc2626;--b:#e5e7eb;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#111827;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+nav.top{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+nav.top a{color:var(--p);text-decoration:none}
+h1{font-size:26px;margin:6px 0}
+.lead{color:#4b5563;margin-top:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{border:1px solid var(--b);background:#fff;border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.pane{display:none}.pane.on{display:block}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--b);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.bar select,.bar button{font-size:14px;padding:6px 10px;border-radius:6px;border:1px solid var(--b);background:#fff;cursor:pointer}
+.score{margin-left:auto;font-weight:600}
+.q{background:#fff;border:1px solid var(--b);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.q .tag{font-size:12px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.q .st{margin:4px 0 10px;font-weight:500}
+.q .btns button{font-size:15px;padding:6px 18px;margin-right:8px;border-radius:6px;border:1px solid var(--b);background:#f9fafb;cursor:pointer}
+.q.done .btns button{cursor:default}
+.q .btns button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.q .btns button.wrong{background:var(--ko);color:#fff;border-color:var(--ko)}
+.exp{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#f0fdf4;border-left:4px solid var(--ok);font-size:15px}
+.q.bad .exp{background:#fef2f2;border-left-color:var(--ko)}
+.q.done .exp{display:block}
+.warn{font-size:13px;color:#92400e;background:#fffbeb;border-radius:6px;padding:6px 8px;margin-top:8px}
+.card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card .meta{font-size:13px;color:#6b7280}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--p);font-weight:600}
+.sol{margin-top:8px;padding:12px 14px;background:#eff6ff;border-left:4px solid var(--p);border-radius:8px;font-size:15px}
+.sol p{margin:6px 0}.sol ul{margin:6px 0;padding-left:20px}
+.case{background:#fefce8;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;font-size:15px}
+textarea{width:100%;min-height:90px;margin-top:8px;border:1px solid var(--b);border-radius:8px;padding:8px;font:inherit;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+td,th{border:1px solid #cbd5e1;padding:4px 8px;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="index.html">📝 Test 200 preguntas</a><a href="chuleta.html">📌 Chuleta</a><a href="examenes.html">🧾 Simulacros</a><a href="tareas.html">🎯 Tareas del profesor</a></nav>
+<h1>🎯 Tareas del profesor</h1>
+<p class="lead">Este test reúne las 59 preguntas de verdadero/falso de las tareas que mandó el profesor (temas 1, 2, 3, 4, 5, 7, 8, 10 y 11). Las respuestas están revisadas y corregidas donde hacía falta. Además hay dos exámenes de desarrollo resueltos: piensa o escribe tu respuesta y después despliega la solución.</p>
+
+<div class="tabs">
+<button class="on" data-p="test">✅ Test V/F (59)</button>
+<button data-p="ma">📝 Desarrollo · Modelo A</button>
+<button data-p="mb">📝 Desarrollo · Modelo B</button>
+</div>
+
+<!-- ============ TEST ============ -->
+<section class="pane on" id="test">
+<div class="bar">
+<label>Tema: <select id="fil"><option value="all">Todos</option></select></label>
+<button id="mix">🔀 Barajar</button>
+<button id="reset">↺ Reiniciar</button>
+<span class="score" id="score">0 / 0</span>
+</div>
+<div id="qs"></div>
+</section>
+
+<!-- ============ MODELO A ============ -->
+<section class="pane" id="ma">
+<div class="card"><h3>Modelo A · Temas 1, 3, 4 y 11</h3><div class="meta">5 preguntas de desarrollo corto y un caso práctico · 60 minutos · lo normal es responder en 10-15 líneas cada una</div></div>
+
+<div class="card"><h3>1. Notas que definen la relación laboral y trabajos excluidos</h3>
+<p>Explica las notas de laboralidad del art. 1.1 ET. ¿Por qué quedan fuera los trabajos amistosos, benévolos o de buena vecindad y la beca de formación?</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p>El <b>art. 1.1 ET</b> aplica la ley a quienes «voluntariamente presten sus servicios retribuidos por cuenta ajena y dentro del ámbito de organización y dirección» de otra persona. De ahí salen cinco notas:</p>
+<ul>
+<li><b>Trabajo personal:</b> el trabajador presta el servicio en persona y no puede sustituirse por otro a su voluntad.</li>
+<li><b>Voluntariedad:</b> el trabajo se presta libremente. Por eso se excluyen las prestaciones personales obligatorias (art. 1.3.b ET).</li>
+<li><b>Retribución:</b> el trabajo es oneroso y se paga con salario (art. 26 ET). El trabajo gratuito no es laboral.</li>
+<li><b>Ajenidad:</b> los frutos del trabajo son del empresario, que pone los medios y asume el riesgo. El trabajador cobra pase lo que pase con el negocio. Aportar medios propios y asumir el riesgo y ventura son rasgos del trabajo autónomo.</li>
+<li><b>Dependencia:</b> el trabajador está dentro del ámbito de organización y dirección del empresario (horario, instrucciones, lugar de trabajo).</li>
+</ul>
+<p><b>Exclusiones.</b> El art. 1.3.d ET excluye los trabajos amistosos, benévolos o de buena vecindad porque <b>no hay retribución</b>: se hacen por afecto o favor y no a cambio de salario. En la <b>beca de formación</b> cambia la <b>causa</b> del vínculo. Su finalidad es formar al becario, no intercambiar trabajo por salario. Si el «becario» cubre en realidad necesidades de la empresa, la beca es fraudulenta y hay contrato de trabajo.</p>
+<p>Cuando concurren las cinco notas, el art. 8.1 ET <b>presume</b> que existe contrato de trabajo, se llame como se llame.</p>
+</div></details></div>
+
+<div class="card"><h3>2. Principios de aplicación de las normas laborales</h3>
+<p>Explica la jerarquía normativa y los principios de norma mínima, norma más favorable, condición más beneficiosa, <i>in dubio pro operario</i> e irrenunciabilidad de derechos.</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Jerarquía</b> (art. 9.3 CE y art. 3 ET). El orden es Constitución, después ley y reglamento, después convenio colectivo y por último contrato. Una norma inferior no puede contradecir a la superior. Por eso el convenio no puede rebajar los mínimos de la ley, <b>ni siquiera en crisis</b> ni con la aceptación expresa de los trabajadores.</p>
+<ul>
+<li><b>Norma mínima</b> (derecho necesario relativo). La norma superior fija un suelo que la inferior puede repetir o mejorar, pero no empeorar. Ejemplo: el convenio puede dar más vacaciones que la ley.</li>
+<li><b>Norma más favorable</b> (art. 3.3 ET). Resuelve los conflictos cuando <b>dos normas concurren</b>: se aplica la más favorable al trabajador, apreciada en su conjunto y en cómputo anual.</li>
+<li><b>Condición más beneficiosa.</b> Protege las ventajas que el trabajador ha conseguido <b>a título individual</b> por contrato o por concesión voluntaria e intencionada del empresario. No significa que se aplique «siempre lo más beneficioso».</li>
+<li><b><i>In dubio pro operario.</i></b> Es un principio de <b>interpretación</b>. Se usa cuando ya se sabe qué norma se aplica y esta admite varios sentidos. No sirve para elegir entre normas.</li>
+<li><b>Irrenunciabilidad</b> (art. 3.5 ET). El trabajador no puede renunciar a los derechos indisponibles. Si firma un contrato con condiciones peores que las del convenio, esas cláusulas son nulas (art. 3.1.c ET) y puede reclamar.</li>
+</ul>
+<p><b>Sucesión de convenios</b> (principio de modernidad). El convenio nuevo deroga al anterior en su integridad, puede incluso empeorar las condiciones y se aplica a toda la plantilla incluida en su ámbito, no solo a los trabajadores nuevos (art. 86.4 ET).</p>
+</div></details></div>
+
+<div class="card"><h3>3. El período de prueba</h3>
+<p>Explica su naturaleza, su forma, su duración máxima y sus efectos.</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Naturaleza.</b> Es un pacto <b>facultativo</b>: el art. 14.1 ET dice que «podrá concertarse». No es un elemento esencial del contrato; los elementos esenciales son el consentimiento, el objeto y la causa (art. 1261 CC). Un contrato sin período de prueba es válido.</p>
+<p><b>Forma.</b> Tiene que constar <b>por escrito</b>. Es nulo si el trabajador ya había hecho esas mismas funciones en la empresa con cualquier modalidad de contrato.</p>
+<p><b>Duración máxima</b>, salvo que el convenio diga otra cosa:</p>
+<table><tr><th>Tipo de trabajador</th><th>Duración máxima</th></tr>
+<tr><td>Técnicos titulados</td><td>6 meses</td></tr>
+<tr><td>Resto, en empresas de 25 trabajadores o más</td><td>2 meses</td></tr>
+<tr><td>Resto, en empresas de menos de 25 trabajadores</td><td>3 meses</td></tr>
+<tr><td>Contrato temporal de hasta 6 meses</td><td>1 mes</td></tr></table>
+<p><b>Efectos.</b> Durante la prueba, las dos partes pueden desistir del contrato <b>sin preaviso, sin causa y sin indemnización</b>. Hay una excepción: el desistimiento es nulo si discrimina o vulnera derechos fundamentales, por ejemplo por embarazo. Si la prueba se supera, el contrato sigue con plenos efectos y el tiempo de prueba <b>cuenta para la antigüedad</b> (art. 14.3 ET). Si las partes lo pactan, las situaciones de IT, nacimiento y similares interrumpen el cómputo.</p>
+</div></details></div>
+
+<div class="card"><h3>4. Grupos de empresas, contratas y ETT</h3>
+<p>¿Cuándo responden solidariamente las empresas de un grupo? ¿Qué responsabilidad establece el art. 42 ET? ¿Cómo se reparten los poderes del empresario con un trabajador en misión?</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Grupos.</b> La regla general es que <b>cada sociedad responde de lo suyo</b>, porque cada una tiene personalidad jurídica propia. Ser del mismo grupo no comunica las responsabilidades. Solo hay responsabilidad solidaria en el <b>grupo patológico</b>, cuando la jurisprudencia aprecia confusión patrimonial o caja única, prestación de servicios indistinta a varias sociedades, apariencia externa unitaria o uso abusivo o fraudulento de la personalidad jurídica (por ejemplo, empresas pantalla).</p>
+<p><b>Contratas de la propia actividad</b> (art. 42 ET). La empresa principal tiene que comprobar que el contratista está al corriente con la Seguridad Social. Su responsabilidad es <b>solidaria</b>:</p>
+<ul><li>por las <b>deudas salariales</b> del contratista y los subcontratistas con sus trabajadores, hasta <b>un año después</b> de terminar la contrata;</li>
+<li>por las <b>deudas de Seguridad Social</b> generadas durante la vigencia de la contrata.</li></ul>
+<p><b>ETT.</b> Los trabajadores en misión los contrata la ETT, pero trabajan en la empresa usuaria. El <b>poder de dirección</b> y control lo ejerce la empresa usuaria. El <b>poder disciplinario</b> lo conserva la ETT: si la usuaria detecta un incumplimiento, se lo comunica a la ETT para que sancione (art. 15 de la Ley 14/1994). Si la ETT incumple sus obligaciones salariales o de Seguridad Social, la usuaria responde subsidiariamente.</p>
+</div></details></div>
+
+<div class="card"><h3>5. El despido disciplinario</h3>
+<p>Explica las causas, la forma, el plazo para impugnarlo y su calificación. ¿Qué pasa si la despedida es una trabajadora embarazada?</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Causa</b> (art. 54 ET). No vale cualquier incumplimiento. Tiene que ser <b>grave y culpable</b> y encajar en alguna de las causas legales:</p>
+<ul><li>faltas repetidas e injustificadas de asistencia o puntualidad;</li>
+<li>indisciplina o desobediencia;</li>
+<li>ofensas verbales o físicas;</li>
+<li>transgresión de la buena fe contractual;</li>
+<li>disminución continuada y voluntaria del rendimiento;</li>
+<li>embriaguez o toxicomanía habitual que repercuta en el trabajo;</li>
+<li>acoso.</li></ul>
+<p><b>Forma</b> (art. 55 ET). Se comunica mediante <b>carta</b>, con los hechos y la fecha de efectos. Hay requisitos añadidos para los representantes de los trabajadores (expediente contradictorio) y para los afiliados a un sindicato (audiencia a los delegados sindicales).</p>
+<p><b>Impugnación.</b> El trabajador tiene <b>20 días hábiles de caducidad</b> (art. 59.3 ET y art. 103 LRJS), aunque la falta sea muy grave; no es un mes. El plazo no se interrumpe, pero se <b>suspende</b> al presentar la papeleta de conciliación.</p>
+<p><b>Calificación:</b></p>
+<ul><li><b>Procedente:</b> se acredita el incumplimiento. No hay indemnización.</li>
+<li><b>Improcedente:</b> no se acredita el incumplimiento o no se cumple la forma. La empresa elige entre readmitir o indemnizar con <b>33 días por año, con un máximo de 24 mensualidades</b>.</li>
+<li><b>Nulo:</b> el despido discrimina o vulnera derechos fundamentales. Hay <b>readmisión inmediata</b> y se pagan los salarios de tramitación.</li></ul>
+<p><b>Embarazada</b> (art. 55.5.b ET). Su despido no puede ser improcedente: o es procedente o es <b>nulo</b>. Es una nulidad objetiva, que se aplica aunque la empresa no conociera el embarazo. La protección cubre desde el inicio del embarazo y se extiende a los permisos y a los 12 meses siguientes a la vuelta al trabajo tras el nacimiento.</p>
+</div></details></div>
+
+<div class="card"><h3>6. Caso práctico (tarea del Tema 1)</h3>
+<div class="case">Pepe, un amigo de toda la vida, tiene un bar. Te pide que le eches una mano el viernes mientras va a hacerse una prueba médica, porque su camarero está de permiso por matrimonio. El gerente de la asesoría dice que no es una relación laboral. <b>¿Qué tipo de prestación es? Justifícalo con las notas de laboralidad.</b></div>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Conclusión: es un trabajo amistoso o de buena vecindad, excluido por el art. 1.3.d ET.</b> No hay contrato de trabajo y el gerente tiene razón.</p>
+<ul><li><b>Personal y voluntario:</b> sí.</li>
+<li><b>Retribución:</b> <b>no</b>. Es la nota decisiva, porque se hace por amistad y no a cambio de salario.</li>
+<li><b>Ajenidad y dependencia:</b> solo en apariencia. Atiendes un negocio ajeno, pero sin una verdadera sujeción jurídica, y el servicio es esporádico (unas horas) y para una necesidad ocasional.</li></ul>
+<p><b>Indicios de que es un favor:</b> la relación de amistad previa, que es puntual y que es gratis.</p>
+<p><b>Matices:</b> si hubiera pago, aunque fuera encubierto, se presumiría el contrato de trabajo (art. 8.1 ET). Si el «favor» se repitiera con regularidad, también habría indicios de laboralidad.</p>
+<p><b>Jurisprudencia:</b> la jurisprudencia del TS sobre el art. 1.3.d ET descarta la laboralidad cuando falta el ánimo retributivo y hay un vínculo de amistad o familia. En la tarea se cita una sentencia del Juzgado de lo Social de Huelva (2020) que anuló una sanción de la Inspección por la ayuda esporádica de un conocido detrás de la barra de un bar.</p>
+</div></details></div>
+</section>
+
+<!-- ============ MODELO B ============ -->
+<section class="pane" id="mb">
+<div class="card"><h3>Modelo B · Temas 2, 5, 7, 8, 10 y 11</h3><div class="meta">5 preguntas de desarrollo corto y un caso práctico · 60 minutos</div></div>
+
+<div class="card"><h3>1. Fuentes: Constitución, ley, reglamento, convenios y Derecho internacional</h3>
+<p>Explica el valor de cada fuente en el Derecho del Trabajo y la diferencia entre el convenio estatutario y el extraestatutario.</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<ul><li><b>Constitución:</b> es una norma <b>jurídica</b> plenamente vinculante y la norma suprema, no un simple texto político.</li>
+<li><b>Ley orgánica y ley ordinaria:</b> entre ellas no hay jerarquía sino <b>competencia</b>. La ley orgánica se reserva para ciertas materias, como el desarrollo de los derechos fundamentales; por ejemplo, la LOLS en materia sindical.</li>
+<li><b>Decreto-ley</b> (art. 86 CE): lo dicta el <b>Gobierno</b> en casos de extraordinaria y urgente necesidad. Tiene fuerza de ley y el Congreso tiene que convalidarlo en 30 días.</li>
+<li><b>Reglamento:</b> su papel es <b>limitado y subordinado</b> a la ley. Donde más pesa es en las relaciones laborales especiales, que se regulan por real decreto (por ejemplo, el RD 1382/1985 de alta dirección).</li>
+<li><b>Convenio estatutario</b> (Título III ET): cumple los requisitos de legitimación y procedimiento y tiene <b>eficacia general</b> para todo su ámbito. El <b>extraestatutario</b> no los cumple y tiene <b>eficacia limitada</b>: solo obliga a los firmantes, a sus afiliados y a quienes se adhieran.</li>
+<li><b>OIT:</b> su instrumento principal es el <b>convenio</b>, que obliga al Estado que lo ratifica. La recomendación solo orienta.</li>
+<li><b>Unión Europea:</b> el <b>reglamento</b> tiene alcance general, es obligatorio en todos sus elementos y directamente aplicable. La <b>directiva</b> obliga en cuanto al resultado y hay que transponerla. La <b>decisión</b> es vinculante; si designa destinatarios, solo los obliga a ellos. La jurisprudencia del TJUE <b>no es formalmente fuente</b>, pero es decisiva para interpretar el Derecho de la UE.</li></ul>
+</div></details></div>
+
+<div class="card"><h3>2. La contratación temporal después de la reforma de 2021</h3>
+<p>Explica la regla general y las modalidades de contrato temporal, con sus duraciones.</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Regla general.</b> El contrato <b>se presume indefinido</b> (art. 15.1 ET). Para hacer un contrato temporal hace falta una causa legal, que se indique con precisión en el contrato y su conexión con la duración. Sin eso, o en fraude, el trabajador pasa a ser <b>fijo</b> (art. 15.4 ET). También pasa a ser fijo quien encadena más de 18 meses en un período de 24 (art. 15.5 ET).</p>
+<p><b>Por circunstancias de la producción:</b></p>
+<ul><li><b>Imprevisibles:</b> hasta <b>6 meses</b>, ampliables por convenio sectorial hasta <b>1 año</b>. Nunca más de un año.</li>
+<li><b>Ocasionales, previsibles y de corta duración</b> (una feria, una campaña): máximo <b>90 días al año</b>, que no pueden ser continuados.</li></ul>
+<p><b>Por sustitución:</b></p>
+<ul><li>dura lo que dure la ausencia del trabajador que tiene derecho a reserva del puesto;</li>
+<li>el límite de <b>3 meses</b> solo se aplica cuando se cubre una vacante mientras dura un proceso de selección o promoción;</li>
+<li>también se usa para completar la jornada reducida de otro trabajador.</li></ul>
+<p>Además existen los <b>contratos formativos</b> (de formación en alternancia y para la obtención de práctica profesional). Han desaparecido el contrato de obra o servicio y el antiguo contrato «en prácticas». Al terminar un contrato temporal se pagan <b>12 días por año</b>, salvo en los formativos y en el de sustitución.</p>
+</div></details></div>
+
+<div class="card"><h3>3. El poder de dirección y sus límites. Deberes del trabajador</h3>
+<p>Explica el deber de obediencia y el <i>ius resistentiae</i>, la movilidad funcional, el pacto de no competencia, el pacto de permanencia y la plena dedicación.</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Poder de dirección</b> (art. 20 ET). Es la facultad unilateral del empresario para organizar la empresa y concretar la prestación del trabajador. Lo complementan el poder de control, con respeto a la dignidad del trabajador (art. 20.3 ET), y el poder disciplinario.</p>
+<p><b>Obediencia</b> (arts. 5.c y 20.2 ET). El trabajador tiene que cumplir las órdenes dadas en el ejercicio regular de esas facultades <b>aunque no esté de acuerdo</b>: primero obedece y después reclama. Las órdenes no tienen que estar «fundamentadas» ni ser «razonables». El <b>ius resistentiae</b> (desobediencia legítima) es la excepción: se aplica a órdenes manifiestamente ilegales, peligrosas o que atenten contra la intimidad o la dignidad del trabajador, como cachear a diario a todo el personal.</p>
+<p><b>Movilidad funcional</b> (art. 39 ET). Dentro del <b>grupo profesional</b> forma parte del <i>ius variandi</i> y no requiere explicar los motivos. Desde 2012 el grupo es la única unidad de clasificación profesional (art. 22 ET). Fuera del grupo hacen falta razones técnicas u organizativas y el tiempo imprescindible.</p>
+<p><b>Pactos y deberes del art. 21 ET:</b></p>
+<ul><li><b>Concurrencia desleal:</b> mientras dura el contrato está prohibida por la ley y no hace falta pactarla.</li>
+<li><b>Plena dedicación:</b> el trabajador se compromete a no trabajar para nadie más, a cambio de una compensación económica expresa. No hay que confundirla con la prohibición de concurrencia.</li>
+<li><b>No competencia posterior:</b> como máximo 2 años para los técnicos y 6 meses para el resto. Exige un interés industrial o comercial efectivo y una compensación adecuada, y tiene que pactarse de forma expresa, en la práctica por escrito.</li>
+<li><b>Permanencia:</b> solo cabe si el empresario ha pagado una <b>especialización</b> al trabajador. Dura como máximo <b>2 años</b>, se pacta <b>por escrito</b> y solo obliga al trabajador, que indemniza si se va antes.</li></ul>
+</div></details></div>
+
+<div class="card"><h3>4. Movilidad geográfica y modificación sustancial de condiciones</h3>
+<p>Distingue traslado y desplazamiento, y explica cuándo una modificación sustancial es colectiva.</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Clave de la movilidad geográfica</b> (art. 40.1 ET): el cambio de centro de trabajo tiene que <b>exigir un cambio de residencia</b>. Si no lo exige, es simple movilidad dentro del poder de dirección.</p>
+<ul><li><b>Traslado:</b> es definitivo y requiere causas ETOP. El trabajador puede aceptarlo, extinguir el contrato con <b>20 días por año (máximo 12 mensualidades)</b> o impugnarlo.</li>
+<li><b>Desplazamiento:</b> es temporal y el trabajador vuelve a su centro. Se preavisa con 5 días laborables si dura más de 3 meses, y el trabajador tiene derecho a 4 días de permiso en su domicilio por cada 3 meses. Si en un período de <b>3 años</b> los desplazamientos suman <b>más de 12 meses</b>, aunque no sean seguidos, se tratan como un traslado (art. 40.6 ET).</li></ul>
+<p><b>Modificación sustancial</b> (art. 41 ET). Afecta a materias como la jornada, el horario, los turnos, la remuneración, el sistema de trabajo y rendimiento o las funciones. Es <b>colectiva</b> cuando, en un período de <b>90 días</b>, afecta como mínimo a:</p>
+<table><tr><th>Plantilla</th><th>Afectados</th></tr><tr><td>Menos de 100 trabajadores</td><td>10</td></tr><tr><td>De 100 a 300</td><td>el 10 %</td></tr><tr><td>Más de 300</td><td>30</td></tr></table>
+<p>Ejemplo: en una plantilla de 213 trabajadores, el 10 % es 21,3, así que harían falta 22 afectados. Con 18 la modificación es <b>individual</b>. La individual se notifica con 15 días de antelación. La colectiva exige un período de consultas de hasta 15 días. En ambos casos, si el trabajador sale perjudicado, puede extinguir el contrato con <b>20 días por año (máximo 9 mensualidades)</b>.</p>
+</div></details></div>
+
+<div class="card"><h3>5. Extinción por voluntad del trabajador</h3>
+<p>Diferencia la dimisión, el abandono y la resolución por incumplimiento del empresario (art. 50 ET).</p>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<ul><li><b>Dimisión</b> (art. 49.1.d ET): el trabajador se va <b>con el preaviso</b> que marque el convenio o la costumbre. No necesita causa y no cobra indemnización. Si no preavisa, el convenio puede prever que se le descuenten esos días del finiquito.</li>
+<li><b>Abandono:</b> el trabajador deja de ir al trabajo <b>sin avisar</b> y demuestra con hechos su voluntad de terminar el contrato. El contrato se extingue, y el empresario puede reclamarle daños y perjuicios si los prueba (art. 1101 CC).</li>
+<li><b>Resolución por incumplimiento del empresario</b> (art. 50 ET): procede ante incumplimientos graves, como la falta de pago o los retrasos continuados en el salario, las modificaciones sustanciales que menoscaban la dignidad o la negativa a reintegrar al trabajador. <b>No es automática</b>: el trabajador tiene que pedirla al <b>Juzgado de lo Social</b> y seguir trabajando hasta la sentencia. La excepción son las medidas cautelares del art. 79.7 LRJS, cuando corren peligro su dignidad, su integridad o su seguridad. Si la sentencia la estima, el trabajador cobra la indemnización del <b>despido improcedente: 33 días por año, con un máximo de 24 mensualidades</b>.</li></ul>
+</div></details></div>
+
+<div class="card"><h3>6. Caso práctico: sucesión de empresa y ERTE</h3>
+<div class="case">«Talleres Sur, S.L.» (80 trabajadores) vende su negocio, con sus instalaciones y su clientela, a «Grupo Norte, S.A.». El nuevo dueño anuncia que <b>suprime el plus de antigüedad</b> que cobraba la plantilla. Meses después, por caída de ventas, quiere <b>suspender los contratos de 6 trabajadores</b> durante 3 meses y piensa que «al ser tan pocos no hace falta ningún procedimiento». <b>Analiza las dos decisiones.</b></div>
+<textarea placeholder="Escribe aquí tu respuesta…"></textarea>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>1. Sucesión de empresa</b> (art. 44 ET). Se transmite una entidad económica que mantiene su identidad, así que hay sucesión. El nuevo empresario <b>se subroga</b> en los derechos y obligaciones laborales y de Seguridad Social del anterior. <b>No puede suprimir unilateralmente el plus.</b> Para cambiarlo tendría que seguir el procedimiento de modificación sustancial (art. 41 ET), con causa. El cedente y el cesionario responden <b>solidariamente</b> durante 3 años de las obligaciones nacidas antes de la transmisión. Se mantiene el convenio que se aplicaba hasta que expire o entre en vigor otro.</p>
+<p><b>2. ERTE por causas económicas</b> (art. 47 ET). El empresario se equivoca. El procedimiento se aplica <b>cualquiera que sea el número de trabajadores de la empresa y de afectados</b>. Hace falta:</p>
+<ul><li>comunicarlo a la autoridad laboral;</li>
+<li>abrir un <b>período de consultas</b> con la representación de los trabajadores, de <b>no más de 15 días</b> (7 en empresas de menos de 50);</li>
+<li>notificar después la decisión.</li></ul>
+<p>Los trabajadores afectados pueden cobrar la prestación por desempleo y la empresa mantiene la cotización. Si suspende los contratos sin seguir el procedimiento, la medida es <b>impugnable</b> y se declarará nula o injustificada, con la reposición de los trabajadores y el pago de los salarios dejados de percibir.</p>
+</div></details></div>
+</section>
+</div>
+
+<script>
+const Q=[
+// TEMA 1
+["T1","El Derecho del Trabajo regula los trabajos realizados tanto de forma voluntaria como obligatoria.",false,"Solo se aplica a quien presta servicios <b>voluntariamente</b> (art. 1.1 ET). El art. 1.3.b ET excluye las prestaciones personales obligatorias."],
+["T1","La gratuidad de la prestación es una de las notas esenciales de la relación laboral.",false,"Es al revés: el trabajo laboral es <b>retribuido</b> (oneroso). El trabajo gratuito, amistoso, benévolo, de buena vecindad o familiar queda fuera (art. 1.3.d y e ET)."],
+["T1","La aportación de medios por el trabajador es una nota propia de la dependencia.",false,"Los medios tienen que ver con la <b>ajenidad</b>, y lo propio del trabajo laboral es que los ponga el empresario. Que el trabajador aporte los suyos es un indicio de trabajo autónomo."],
+["T1","En el Derecho del Trabajo, los riesgos económicos se reparten entre empresa y trabajador.",false,"Por la <b>ajenidad en los riesgos</b>, el riesgo lo asume entero el empresario. El trabajador cobra su salario vaya como vaya el negocio."],
+["T1","En la beca de formación la causa del vínculo no es cambiar salario por trabajo.",true,"La causa de la beca es <b>formar</b> al becario. Si en realidad cubre necesidades de la empresa a cambio de dinero, la beca es fraudulenta y hay contrato de trabajo."],
+// TEMA 2
+["T2","La Constitución es una norma política, sin verdadera traducción jurídica.",false,"La CE es una norma <b>jurídica</b>, plenamente vinculante y suprema del ordenamiento (art. 9.1 CE)."],
+["T2","Las leyes orgánicas son superiores en jerarquía a las leyes ordinarias.",false,"Entre ellas no hay jerarquía sino <b>competencia</b>: la ley orgánica se reserva para ciertas materias (art. 81 CE), como el desarrollo de los derechos fundamentales."],
+["T2","Dictar un decreto-ley corresponde al Gobierno, aunque tenga fuerza de ley.",true,"Art. 86 CE: lo dicta el Gobierno en casos de extraordinaria y urgente necesidad, y el Congreso tiene que convalidarlo o derogarlo en 30 días."],
+["T2","El reglamento es una norma de gran importancia en Derecho del Trabajo.",false,"Su papel es <b>limitado y subordinado</b> a la ley. Pesa sobre todo en las relaciones laborales especiales, que se regulan por real decreto."],
+["T2","Los convenios colectivos extraestatutarios tienen eficacia general.",false,"No cumplen los requisitos del Título III ET y tienen <b>eficacia limitada</b>: solo obligan a los firmantes, a sus afiliados y a quienes se adhieran."],
+["T2","Los convenios colectivos pueden, con carácter general, disminuir los derechos otorgados por la ley.",false,"El convenio está por debajo de la ley y la tiene que respetar. La ley suele ser <b>derecho necesario relativo</b>: un mínimo que el convenio puede mejorar, pero no empeorar."],
+["T2","La Organización Internacional del Trabajo utiliza el convenio como fuente principal de actividad.",true,"El convenio es su instrumento principal: obliga al Estado que lo ratifica y pasa a formar parte de su ordenamiento. La recomendación no es vinculante."],
+["T2","Los reglamentos de la Unión Europea tienen eficacia general.",true,"Tienen alcance general, son obligatorios en todos sus elementos y directamente aplicables en cada Estado miembro, sin transposición (art. 288 TFUE)."],
+["T2","La decisión es un acto vinculante.",true,"Es obligatoria en todos sus elementos; si designa destinatarios, solo para ellos. Las recomendaciones y los dictámenes no son vinculantes."],
+["T2","La jurisprudencia del Tribunal de Justicia se considera formalmente una fuente del Derecho de la Unión.",false,"<b>No es formalmente fuente</b>: el TJUE interpreta el Derecho de la Unión. Aun así, su doctrina ha sido decisiva (por ejemplo, el caso De Diego Porras)."],
+// TEMA 3
+["T3","La normativa laboral está sujeta al principio de jerarquía normativa.",true,"El art. 9.3 CE y el art. 3 ET ordenan las fuentes: el reglamento está por debajo de la ley y el convenio tiene que respetarla."],
+["T3","La ley y el convenio colectivo no pueden regular de manera distinta una misma condición de trabajo.",false,"Sí pueden: la ley fija mínimos y el convenio los mejora, por ejemplo con más vacaciones o salarios por encima del SMI."],
+["T3","El trabajador puede elegir el convenio que le sea más favorable, siempre que esté vigente.",false,"El convenio aplicable lo determinan su ámbito y la actividad real de la empresa, no la elección del trabajador. La concurrencia de convenios está prohibida con carácter general (art. 84 ET)."],
+["T3","El principio de norma más favorable se aplica en caso de concurrencia de normas.",true,"Los conflictos entre normas que concurren se resuelven aplicando la más favorable al trabajador, apreciada en su conjunto y en cómputo anual (art. 3.3 ET)."],
+["T3","El principio pro operario es un principio de interpretación, una vez que tenemos una norma aplicable.",true,"No sirve para elegir entre normas (eso es la norma más favorable). Se usa para interpretar la norma ya aplicable cuando admite varios sentidos."],
+["T3","Cuando el trabajador disfruta de unas condiciones de un convenio, no se le pueden modificar; el nuevo convenio solo puede modificarlas para los contratados después.",false,"Rige el principio de <b>modernidad</b>: el convenio nuevo deroga al anterior en su integridad, puede empeorar las condiciones y se aplica a toda la plantilla (art. 86.4 ET)."],
+["T3","El principio de condición más beneficiosa significa que al trabajador se le aplica siempre lo que le resulta más beneficioso.",false,"Solo protege las ventajas conseguidas <b>a título individual</b> por contrato o por concesión voluntaria e intencionada del empresario que mejoran la ley o el convenio."],
+["T3","Salvo que diga lo contrario, cada norma regula un mínimo de protección que la norma de rango inferior puede repetir o mejorar.",true,"Es el principio de <b>norma mínima</b> (derecho necesario relativo): la norma inferior puede reproducir o mejorar ese suelo, pero no empeorarlo."],
+["T3","Si el trabajador firma en su contrato condiciones peores que las del convenio, no puede reclamar porque las ha aceptado.",false,"El art. 3.1.c ET prohíbe que el contrato fije condiciones menos favorables que la ley o el convenio, y el art. 3.5 ET impide renunciar a esos derechos. Esas cláusulas son nulas."],
+["T3","En crisis económica, los trabajadores pueden pactar en convenio condiciones inferiores a la ley si hacen constar expresamente su aceptación.",false,"El convenio no puede rebajar los mínimos de derecho necesario de la ley, ni en crisis ni con aceptación expresa. Lo que sí existe es la inaplicación del convenio (art. 82.3 ET), no de la ley."],
+// TEMA 4
+["T4","La característica general de los grupos empresariales es la comunicación de responsabilidades entre las distintas sociedades.",false,"La regla general es que cada sociedad responde de lo suyo. Solo responden solidariamente los <b>grupos patológicos</b>: con confusión patrimonial, caja única, prestación de servicios indistinta, apariencia unitaria o fraude."],
+["T4","La relación especial de alta dirección se encuentra regulada en el Estatuto de los Trabajadores.",false,"El art. 2.1.a ET solo la declara relación especial. Su regulación está en el <b>RD 1382/1985</b>."],
+["T4","Los menores de dieciséis años y mayores de catorce tienen capacidad para ser trabajadores por cuenta ajena.",false,"El art. 6.1 ET prohíbe trabajar a los menores de 16 años. La única excepción son los espectáculos públicos, con autorización de la autoridad laboral en cada caso."],
+["T4","La fijación de un período de prueba en el contrato es un requisito esencial para su validez.",false,"Es un pacto <b>facultativo</b> (art. 14.1 ET dice «podrá concertarse»). Los elementos esenciales son el consentimiento, el objeto y la causa (art. 1261 CC)."],
+["T4","El período de prueba computa a efectos de antigüedad.",true,"El art. 14.3 ET dice que, si se supera la prueba, el tiempo de servicios cuenta para la antigüedad."],
+["T4","El art. 42 ET establece un régimen de responsabilidad salarial y de Seguridad Social en las contratas de la propia actividad.",true,"La empresa principal responde <b>solidariamente</b> de las deudas salariales hasta un año después de terminar la contrata, y de las de Seguridad Social generadas durante su vigencia."],
+["T4","Los consejeros y miembros de los órganos de administración que solo realicen actividades inherentes a su cargo están vinculados a la sociedad por una relación laboral.",false,"Su relación es <b>mercantil</b> y está excluida expresamente por el art. 1.3.c ET."],
+["T4","Las facultades disciplinarias de los trabajadores en misión se reservan a las ETT.",true,"La empresa usuaria dirige el trabajo, pero el poder disciplinario es de la ETT. Si la usuaria ve un incumplimiento, se lo comunica a la ETT (art. 15 de la Ley 14/1994)."],
+// TEMA 5
+["T5","Para el ordenamiento laboral, lo ordinario es la contratación temporal.",false,"Desde la reforma de 2021 el contrato <b>se presume indefinido</b> (art. 15.1 ET) y el temporal es la excepción."],
+["T5","Para celebrar un contrato temporal hace falta una causa admitida o cumplir los requisitos de una modalidad temporal; si no, el contrato será indefinido.",true,"La causa tiene que indicarse con precisión en el contrato. Si no se cumple, el trabajador pasa a ser fijo (art. 15.4 ET)."],
+["T5","El contrato por circunstancias de la producción no puede tener duración superior a un año.",true,"Dura como máximo 6 meses, y el convenio sectorial puede ampliarlo hasta 1 año. Nunca más de un año."],
+["T5","Como regla general, el contrato por sustitución tendrá una duración máxima de tres meses.",false,"Por regla general dura lo que la ausencia del trabajador sustituido. El límite de 3 meses solo se aplica a la cobertura de una vacante durante un proceso de selección."],
+["T5","El contrato por circunstancias de la producción no puede celebrarse para situaciones previsibles y de corta duración, como una feria.",false,"Sí puede: para situaciones ocasionales, previsibles y de corta duración, durante un máximo de <b>90 días al año que no sean continuados</b>."],
+// TEMA 7
+["T7","El pacto de no competencia posterior puede pactarse verbalmente o por escrito.",false,"La respuesta que se da por buena es Falso. Es un pacto <b>expreso</b> (art. 21.2 ET), con compensación económica adecuada, interés empresarial efectivo y un máximo de 2 años para técnicos o 6 meses para el resto, y en la práctica tiene que constar por escrito.","Ojo: el art. 21.2 ET no exige literalmente la forma escrita, pero el manual y la práctica la piden para la validez y la prueba del pacto."],
+["T7","Existe deber de desobediencia legítimo ante órdenes del empresario que atenten contra la intimidad o dignidad del trabajador.",true,"Es el <b>ius resistentiae</b>: el trabajador no tiene que cumplir órdenes que atenten contra sus derechos fundamentales, su dignidad o su intimidad (arts. 4.2.e, 18 y 20.3 ET), por ejemplo cacheos diarios y desproporcionados."],
+["T7","El pacto de permanencia permite pactar un mínimo de duración del contrato (el que quieran) y quien lo incumpla indemniza los daños.",false,"El art. 21.4 ET exige una <b>especialización</b> pagada por el empresario. Dura como máximo <b>2 años</b>, se pacta <b>por escrito</b> y solo obliga al <b>trabajador</b>."],
+["T7","El compromiso de plena dedicación obliga al trabajador a no realizar actividad alguna que pueda dañar la posición de la empresa en el mercado.",false,"Eso describe la prohibición de <b>concurrencia desleal</b>. La plena dedicación es no trabajar para nadie más, a cambio de una compensación expresa (art. 21.1 ET)."],
+["T7","Resulta imprescindible un pacto expreso para que entre en juego la prohibición de competencia desleal.",false,"Mientras dura el contrato, la prohibición de concurrencia desleal es un <b>deber legal</b> (arts. 5.d y 21.1 ET) y no hace falta pactarla."],
+// TEMA 8
+["T8","La facultad unilateral del empresario para organizar su empresa y decidir las prestaciones de los trabajadores se conoce como poder de dirección.",true,"Es el <b>poder de dirección</b> (art. 20 ET), que se completa con el poder de control y el disciplinario."],
+["T8","El trabajador solo estará obligado a cumplir las órdenes del empresario que estén debidamente fundamentadas y que sean razonables.",false,"Tiene que cumplir las órdenes dadas en el ejercicio regular de las facultades directivas aunque no esté de acuerdo (arts. 5.c y 20.2 ET): primero obedece y después reclama. La excepción son las órdenes ilegales, peligrosas o que vulneran derechos fundamentales."],
+["T8","Las únicas unidades de referencia válidas en los sistemas de clasificación profesional son la categoría profesional y el grupo profesional.",false,"Desde 2012 el <b>grupo profesional</b> es la única unidad de referencia (art. 22 ET). La categoría ya no lo es."],
+["T8","Forma parte del ius variandi cambiar las funciones del trabajador por otras de su mismo grupo profesional, aunque no se le expliquen los motivos.",true,"La movilidad funcional <b>dentro del grupo</b> no necesita causa (art. 39.1 ET). Solo tiene que respetar la titulación exigida y la dignidad del trabajador."],
+["T8","La principal diferencia entre desplazamiento y traslado es que este último se prolonga más de doce meses consecutivos en un período de dos años.",false,"El período de referencia es de <b>3 años</b> y los 12 meses <b>no tienen que ser seguidos</b> (art. 40.6 ET). La diferencia de fondo es que el desplazamiento es temporal y el traslado definitivo."],
+["T8","La clave de la movilidad geográfica es que el cambio de centro implique que el trabajador deba cambiar su residencia.",true,"Es el art. 40.1 ET: sin cambio de residencia no hay movilidad geográfica en sentido estricto."],
+["T8","Una modificación sustancial del horario que afecta a 18 empleados en una empresa de 213 trabajadores tiene carácter colectivo.",false,"En las empresas de 100 a 300 trabajadores hace falta afectar al <b>10 %</b> en 90 días (art. 41.2.b ET). El 10 % de 213 es 21,3, así que harían falta 22. Con 18 es <b>individual</b>."],
+["T8","El trabajador despedido por una falta muy grave dispone de un mes (treinta días naturales) para impugnar el despido.",false,"Tiene <b>20 días hábiles de caducidad</b>, sea cual sea la gravedad de la falta (art. 59.3 ET y art. 103 LRJS)."],
+// TEMA 10
+["T10","En una transmisión de empresa, el nuevo empresario puede reducir o suprimir unilateralmente los conceptos salariales de los trabajadores.",false,"El nuevo empresario <b>se subroga</b> en los derechos y obligaciones del anterior (art. 44 ET). Para cambiar esos conceptos tendría que seguir el procedimiento del art. 41 ET."],
+["T10","El procedimiento de suspensión por causas económicas, aplicable según el número de afectados, se centra en un período de consultas no superior a treinta días.",false,"Hay dos errores. El procedimiento se aplica <b>sea cual sea el número</b> de trabajadores y de afectados, y las consultas duran <b>15 días como máximo</b> (7 en empresas de menos de 50), según el art. 47 ET."],
+// TEMA 11
+["T11","Entre la dimisión y el abandono no existe diferencia alguna.",false,"La dimisión se hace <b>con preaviso</b>. El abandono es irse sin avisar y puede obligar al trabajador a indemnizar los daños y perjuicios que el empresario pruebe (art. 1101 CC)."],
+["T11","Cualquier incumplimiento contractual del trabajador es motivo de despido disciplinario.",false,"El incumplimiento tiene que ser <b>grave y culpable</b> y encajar en las causas del art. 54.2 ET."],
+["T11","El plazo para interponer la demanda por despido es de veinte días de caducidad.",true,"Son 20 días <b>hábiles</b> desde el día siguiente al despido (art. 59.3 ET y art. 103 LRJS). El plazo no se interrumpe, pero se suspende con la papeleta de conciliación."],
+["T11","Las causas de los despidos económicos son: técnicas, organizativas y de producción.",false,"Falta la primera: son causas <b>económicas</b>, técnicas, organizativas y de producción (causas ETOP, arts. 51.1 y 52.c ET)."],
+["T11","El despido de una trabajadora embarazada puede ser calificado como improcedente.",false,"O es procedente o es <b>nulo</b> (arts. 53.4 y 55.5 ET). Es una nulidad objetiva, que se aplica aunque la empresa no conociera el embarazo."],
+["T11","La resolución unilateral del contrato por incumplimiento del empresario es automática.",false,"El trabajador tiene que pedirla al <b>Juzgado de lo Social</b> (art. 50 ET) y seguir trabajando hasta la sentencia, salvo medidas cautelares (art. 79.7 LRJS). Si se estima, cobra 33 días por año."]
+];
+const box=document.getElementById('qs'),fil=document.getElementById('fil'),sc=document.getElementById('score');
+let order=Q.map((_,i)=>i),ans={};
+[...new Set(Q.map(q=>q[0]))].forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent='Tema '+t.slice(1);fil.appendChild(o)});
+function render(){box.innerHTML='';let n=0;order.forEach(i=>{const q=Q[i];if(fil.value!=='all'&&q[0]!==fil.value)return;n++;
+const d=document.createElement('div');d.className='q';d.innerHTML=`<div class="tag">Tema ${q[0].slice(1)} · Pregunta ${n}</div><div class="st">${q[1]}</div><div class="btns"><button data-v="1">Verdadero</button><button data-v="0">Falso</button></div><div class="exp"><b>${q[2]?'VERDADERO':'FALSO'}.</b> ${q[3]}${q[4]?`<div class="warn">⚠️ ${q[4]}</div>`:''}</div>`;
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('done'))return;const v=b.dataset.v==='1';ans[i]=v===q[2];d.classList.add('done');if(!ans[i])d.classList.add('bad');
+b.classList.add(ans[i]?'right':'wrong');if(!ans[i])d.querySelector(`button[data-v="${q[2]?1:0}"]`).classList.add('right');score()});
+if(i in ans){d.querySelector(`button[data-v="${(ans[i]?q[2]:!q[2])?1:0}"]`).click()}
+box.appendChild(d)});score()}
+function score(){const vis=order.filter(i=>fil.value==='all'||Q[i][0]===fil.value);const a=vis.filter(i=>i in ans);sc.textContent=`✔ ${a.filter(i=>ans[i]).length} aciertos de ${a.length} respondidas (${vis.length} preguntas)`}
+fil.onchange=render;
+document.getElementById('mix').onclick=()=>{order.sort(()=>Math.random()-.5);render()};
+document.getElementById('reset').onclick=()=>{ans={};order=Q.map((_,i)=>i);render()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.pane').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
